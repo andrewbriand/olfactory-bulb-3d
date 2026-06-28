@@ -80,7 +80,7 @@ with open('realgloms.txt', 'r') as fi:
         line = fi.readline()
 
 
-glomRealCoords = glomRealCoords[:127]
+glomRealCoords = glomRealCoords[:(127//4)]
 # cell numbers    
 Ngloms = len(glomRealCoords) # glomeruli
 

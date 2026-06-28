@@ -107,6 +107,7 @@ def prun(tstop):
   gaptime = pc.vtransfer_time()
   exchtime = pc.wait_time() - exchtime
   if rank == 0: print('runtime = %g'% runtime)
+  print(f"{comptime=} {exchtime=} {splittime=} {gaptime=}")
   printperf([comptime, exchtime, splittime, gaptime])
 
 def printperf(p):
@@ -118,8 +119,8 @@ def printperf(p):
     maxp.append(pc.allreduce(i, 2))
   if rank > 0:
     return
-  b = avgp[0]/maxp[0]
-  print('Load Balance = %g'% b)
+  #b = avgp[0]/maxp[0]
+  #print('Load Balance = %g'% b)
   print('\n     ', end=' ')
   for i in header: print('%12s'%i, end=' ')
   print('\n avg ', end=' ')
